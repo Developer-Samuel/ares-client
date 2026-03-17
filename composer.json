@@ -1,0 +1,21 @@
+{
+  "name": "developer-samuel/ares-client",
+  "description": "PHP library for fetching company data from the Czech ARES registry",
+  "type": "library",
+  "license": "MIT",
+  "autoload": {
+    "psr-4": {
+      "DeveloperSamuel\\AresClient\\": "src/"
+    }
+  },
+  "authors": [
+    {
+      "name": "Samuel Šteiner",
+      "homepage": "https://github.com/developer-samuel"
+    }
+  ],
+  "minimum-stability": "stable",
+  "require": {
+    "php": "^8.2"
+  }
+}
