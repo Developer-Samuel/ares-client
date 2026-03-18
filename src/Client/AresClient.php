@@ -10,6 +10,9 @@ use DeveloperSamuel\AresClient\{
     Resource\CompanyResource
 };
 
+/**
+ * @phpstan-import-type AresData from CompanyResource
+*/
 final readonly class AresClient implements AresClientContract
 {
     private const API_URL = 'https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/%s';
@@ -60,7 +63,7 @@ final readonly class AresClient implements AresClientContract
     /**
      * @param string $ico
      * 
-     * @return array<string, mixed>
+     * @return AresData
      * 
      * @throws \RuntimeException
      * @throws \UnexpectedValueException
@@ -111,7 +114,7 @@ final readonly class AresClient implements AresClientContract
     /**
      * @param string $response
      *
-     * @return array<string, mixed>
+     * @return AresData
      *
      * @throws \UnexpectedValueException
      */
@@ -122,7 +125,7 @@ final readonly class AresClient implements AresClientContract
             throw new \UnexpectedValueException('Invalid response from ARES API.');
         }
 
-        /** @var array<string, mixed> $data */
+        /** @var AresData $data */
         return $data;
     }
 }

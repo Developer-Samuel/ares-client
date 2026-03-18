@@ -14,17 +14,70 @@ use DeveloperSamuel\AresClient\{
     Support\ValueNormalizer
 };
 
+/**
+ * @phpstan-type AresData array{
+ *     ico: string|null,
+ *     dic: string|null,
+ *     obchodniJmeno: string|null,
+ *     sidlo: AresAddress,
+ *     seznamRegistraci: AresRegistration,
+ *     adresaDorucovaci?: AresDelivery,
+ *     datumVzniku?: string|null,
+ *     datumAktualizace?: string|null
+ * }
+ * @phpstan-type AresAddress array{
+ *     kodStatu: string|null,
+ *     nazevStatu: string|null,
+ *     nazevKraje: string|null,
+ *     nazevOkresu: string|null,
+ *     nazevObce: string|null,
+ *     nazevMestskeCastiObvodu: string|null,
+ *     nazevUlice: string|null,
+ *     cisloDomovni: int|null,
+ *     cisloOrientacni: int|null,
+ *     nazevCastiObce: string|null,
+ *     psc: int|null,
+ *     textovaAdresa: string|null
+ * }
+ * @phpstan-type AresRegistration array{
+ *     stavZdrojeRos: string,
+ *     stavZdrojeVr: string,
+ *     stavZdrojeRes: string,
+ *     stavZdrojeRzp: string,
+ *     stavZdrojeNrpzs: string,
+ *     stavZdrojeRcns: string,
+ *     stavZdrojeSzr: string,
+ *     stavZdrojeDph: string,
+ *     stavZdrojeSkDph: string,
+ *     stavZdrojeSd: string,
+ *     stavZdrojeIr: string,
+ *     stavZdrojeCeu: string,
+ *     stavZdrojeRs: string,
+ *     stavZdrojeRed: string,
+ *     stavZdrojeMonitor: string
+ * }
+ * @phpstan-type AresDelivery array{
+ *     radekAdresy1: string|null,
+ *     radekAdresy2: string|null,
+ *     radekAdresy3: string|null
+ * }
+*/
 final class CompanyResource
 {
     /**
-     * @param array<string, mixed> $data
+     * @param AresData $data
      *
      * @return CompanyDto
     */
     public static function toDto(array $data): CompanyDto
     {
-        $address         = ValueNormalizer::toArray($data['sidlo'] ?? null);
-        $registration    = ValueNormalizer::toArray($data['seznamRegistraci'] ?? null);
+        /** @var AresAddress $address */
+        $address         = ValueNormalizer::toArray($data['sidlo']);
+        
+        /** @var AresRegistration  $registration */
+        $registration    = ValueNormalizer::toArray($data['seznamRegistraci']);
+
+        /** @var AresDelivery $deliveryAddress */
         $deliveryAddress = ValueNormalizer::toArray($data['adresaDorucovaci'] ?? null);
 
         return new CompanyDto(
@@ -41,7 +94,7 @@ final class CompanyResource
     }
 
     /**
-     * @param array<string, mixed> $address
+     * @param AresAddress $address
      *
      * @return CompanyAddressDto
     */
@@ -58,7 +111,7 @@ final class CompanyResource
     }
 
     /**
-     * @param array<string, mixed> $location
+     * @param AresAddress $location
      *
      * @return CompanyLocationDto
     */
@@ -75,7 +128,7 @@ final class CompanyResource
     }
 
     /**
-     * @param array<string, mixed> $registration
+     * @param AresRegistration $registration
      *
      * @return CompanyRegistrationDto
     */
@@ -101,7 +154,7 @@ final class CompanyResource
     }
 
     /**
-     * @param array<string, mixed> $delivery
+     * @param AresDelivery $delivery
      *
      * @return CompanyDeliveryAddressDto
     */
