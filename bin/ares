@@ -1,0 +1,32 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+use DeveloperSamuel\AresClient\Client\AresClient;
+
+$ico = $argv[1] ?? null;
+if ($ico === null) {
+    fwrite(STDERR, 'Missing required argument: <ico>' . PHP_EOL);
+    fwrite(STDERR, 'Usage: php bin/ares <ico>' . PHP_EOL);
+    exit(1);
+}
+
+$client = new AresClient();
+
+try {
+    $company = $client->getCompany($ico);
+
+    print_r($company);
+} catch (\InvalidArgumentException $e) {
+    fwrite(STDERR, 'Invalid input: '    . $e->getMessage() . PHP_EOL);
+    exit(1);
+} catch (\UnexpectedValueException $e) {
+    fwrite(STDERR, 'Unexpected value: ' . $e->getMessage() . PHP_EOL);
+    exit(1);
+} catch (\RuntimeException $e) {
+    fwrite(STDERR, 'Error: '            . $e->getMessage() . PHP_EOL);
+    exit(1);
+}
