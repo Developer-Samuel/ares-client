@@ -6,7 +6,10 @@
   "autoload": {
     "psr-4": {
       "DeveloperSamuel\\AresClient\\": "src/"
-    }
+    },
+    "files": [
+      "support/config.php"
+    ]
   },
   "authors": [
     {

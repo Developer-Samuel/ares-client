@@ -16,15 +16,6 @@ use DeveloperSamuel\AresClient\{
 */
 final readonly class AresClient implements AresClientContract
 {
-    private const API_URL = 'https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/%s';
-
-    /**
-     * @param int $timeout
-    */
-    public function __construct(
-        private int $timeout = 10
-    ) {}
-
     /**
      * @param int|string $ico
      * 
@@ -52,11 +43,11 @@ final readonly class AresClient implements AresClientContract
     */
     private function fetch(string $ico): array
     {
-        $url = sprintf(self::API_URL, $ico);
+        $url = $this->resolveUrl($ico);
 
         $context = stream_context_create([
             'http' => [
-                'timeout' => $this->timeout,
+                'timeout' => config('api.timeout'),
                 'method'  => 'GET',
                 'header'  => 'Accept: application/json',
             ],
@@ -68,9 +59,26 @@ final readonly class AresClient implements AresClientContract
     }
 
     /**
-     * @param string   $url
+     * @param string $ico
+     * 
+     * @return string
+     * 
+     * @throws \RuntimeException
+    */
+    private function resolveUrl(string $ico): string
+    {
+        $baseUrl = config('api.url');
+        if (!is_string($baseUrl)) {
+            throw new \RuntimeException('Invalid API URL configuration.');
+        }
+
+        return $baseUrl . '/' . $ico;
+    }
+
+    /**
+     * @param string $url
      * @param resource $context
-     * @param string   $ico
+     * @param string $ico
      *
      * @return string
      *
