@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace DeveloperSamuel\AresClient;
 
 use DeveloperSamuel\AresClient\{
-    Console\CompanyCommand,
-    Console\HelpCommand,
-    Console\VersionCommand
+    Infrastructure\Console\CompanyCommand,
+    Infrastructure\Console\HelpCommand,
+    Infrastructure\Console\VersionCommand
 };
 
 final class Runner

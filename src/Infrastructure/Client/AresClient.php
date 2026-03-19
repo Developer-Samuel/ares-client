@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace DeveloperSamuel\AresClient\Client;
+namespace DeveloperSamuel\AresClient\Infrastructure\Client;
 
 use DeveloperSamuel\AresClient\{
-    Client\Contracts\AresClientContract,
+    Infrastructure\Client\Contracts\AresClientContract,
     Dto\CompanyDto,
     Request\CompanyRequest,
     Resource\CompanyResource

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace DeveloperSamuel\AresClient\Client\Contracts;
+namespace DeveloperSamuel\AresClient\Infrastructure\Client\Contracts;
 
 use DeveloperSamuel\AresClient\Dto\CompanyDto;
 

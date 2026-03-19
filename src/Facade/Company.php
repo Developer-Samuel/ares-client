@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace DeveloperSamuel\AresClient\Facade;
 
 use DeveloperSamuel\AresClient\{
-    Client\AresClient,
-    Client\Contracts\AresClientContract,
+    Infrastructure\Client\AresClient,
+    Infrastructure\Client\Contracts\AresClientContract,
     Dto\CompanyDto
 };
 

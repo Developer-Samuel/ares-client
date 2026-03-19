@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace DeveloperSamuel\AresClient\Console;
+namespace DeveloperSamuel\AresClient\Infrastructure\Console;
 
 use DeveloperSamuel\AresClient\Facade\Company;
 
