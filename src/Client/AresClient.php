@@ -7,6 +7,7 @@ namespace DeveloperSamuel\AresClient\Client;
 use DeveloperSamuel\AresClient\{
     Client\Contracts\AresClientContract,
     Dto\CompanyDto,
+    Request\CompanyRequest,
     Resource\CompanyResource
 };
 
@@ -25,7 +26,7 @@ final readonly class AresClient implements AresClientContract
     ) {}
 
     /**
-     * @param string $ico
+     * @param int|string $ico
      * 
      * @return CompanyDto
      * 
@@ -33,31 +34,12 @@ final readonly class AresClient implements AresClientContract
      * @throws \RuntimeException
      * @throws \UnexpectedValueException
     */
-    public function getCompany(string $ico): CompanyDto
+    public function getCompany(int|string $ico): CompanyDto
     {
-        $this->validate($ico);
-
-        $data = $this->fetch($ico);
+        $request = CompanyRequest::make($ico);
+        $data    = $this->fetch($request->ico);
 
         return CompanyResource::toDto($data);
-    }
-
-    /**
-     * @param string $ico
-     * 
-     * @return void
-     * 
-     * @throws \InvalidArgumentException
-    */
-    private function validate(string $ico): void
-    {
-        if (empty($ico)) {
-            throw new \InvalidArgumentException('IČO cannot be empty.');
-        }
-
-        if (!preg_match('/^\d{8}$/', $ico)) {
-            throw new \InvalidArgumentException("Invalid IČO format: '{$ico}'. Must be exactly 8 digits.");
-        }
     }
 
     /**
@@ -96,8 +78,7 @@ final readonly class AresClient implements AresClientContract
      */
     private function request(string $url, mixed $context, string $ico): string
     {
-        $response = file_get_contents($url, context: $context);
-
+        $response = @file_get_contents($url, context: $context);
         if ($response === false) {
             $error = error_get_last();
 

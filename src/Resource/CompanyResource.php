@@ -16,28 +16,28 @@ use DeveloperSamuel\AresClient\{
 
 /**
  * @phpstan-type AresData array{
- *     ico: string|null,
- *     dic: string|null,
- *     obchodniJmeno: string|null,
+ *     ico: string,
+ *     obchodniJmeno: string,
  *     sidlo: AresAddress,
  *     seznamRegistraci: AresRegistration,
+ *     dic: string|null,
  *     adresaDorucovaci?: AresDelivery,
  *     datumVzniku?: string|null,
  *     datumAktualizace?: string|null
  * }
  * @phpstan-type AresAddress array{
- *     kodStatu: string|null,
- *     nazevStatu: string|null,
- *     nazevKraje: string|null,
- *     nazevOkresu: string|null,
- *     nazevObce: string|null,
- *     nazevMestskeCastiObvodu: string|null,
- *     nazevUlice: string|null,
- *     cisloDomovni: int|null,
- *     cisloOrientacni: int|null,
- *     nazevCastiObce: string|null,
- *     psc: int|null,
- *     textovaAdresa: string|null
+ *     textovaAdresa: string,
+ *     psc: int,
+ *     nazevUlice: string,
+ *     cisloDomovni: int,
+ *     nazevCastiObce: string,
+ *     kodStatu: string,
+ *     nazevStatu: string,
+ *     nazevKraje: string,
+ *     nazevOkresu: string,
+ *     nazevObce: string,
+ *     nazevMestskeCastiObvodu: string,
+ *     cisloOrientacni?: int|null
  * }
  * @phpstan-type AresRegistration array{
  *     stavZdrojeRos: string,
@@ -72,24 +72,24 @@ final class CompanyResource
     public static function toDto(array $data): CompanyDto
     {
         /** @var AresAddress $address */
-        $address         = ValueNormalizer::toArray($data['sidlo']);
+        $address = ValueNormalizer::toArray($data['sidlo']);
         
         /** @var AresRegistration  $registration */
-        $registration    = ValueNormalizer::toArray($data['seznamRegistraci']);
+        $registration = ValueNormalizer::toArray($data['seznamRegistraci']);
 
         /** @var AresDelivery $deliveryAddress */
         $deliveryAddress = ValueNormalizer::toArray($data['adresaDorucovaci'] ?? null);
 
         return new CompanyDto(
-            ico:          ValueNormalizer::toString($data['ico'] ?? null),
-            dic:          ValueNormalizer::toString($data['dic'] ?? null),
-            tradeName:    ValueNormalizer::toString($data['obchodniJmeno'] ?? null),
+            ico:          ValueNormalizer::toString($data['ico']),
+            tradeName:    ValueNormalizer::toString($data['obchodniJmeno']),
             address:      self::loadAddress($address),
             location:     self::loadLocation($address),
             registration: self::loadRegistration($registration),
+            dic:          ValueNormalizer::toNullableString($data['dic'] ?? null),
             delivery:     self::loadDeliveryAddress($deliveryAddress),
             createdAt:    ValueNormalizer::toDateTimeOrNull($data['datumVzniku'] ?? null),
-            updatedAt:    ValueNormalizer::toDateTimeOrNull($data['datumAktualizace'] ?? null),
+            updatedAt:    ValueNormalizer::toDateTimeOrNull($data['datumAktualizace'] ?? null)
         );
     }
 
@@ -101,12 +101,12 @@ final class CompanyResource
     private static function loadAddress(array $address): CompanyAddressDto
     {
         return new CompanyAddressDto(
-            street:            ValueNormalizer::toString($address['nazevUlice'] ?? null),
-            streetNumber:      ValueNormalizer::toInt($address['cisloDomovni'] ?? null),
-            zip:               ValueNormalizer::toString($address['psc'] ?? null),
-            quarter:           ValueNormalizer::toString($address['nazevCastiObce'] ?? null),
-            fullAddress:       ValueNormalizer::toString($address['textovaAdresa'] ?? null),
-            orientationNumber: ValueNormalizer::toNullableInt($address['cisloOrientacni'] ?? null),
+            fullAddress:       ValueNormalizer::toString($address['textovaAdresa']),
+            zip:               ValueNormalizer::toString($address['psc']),
+            street:            ValueNormalizer::toString($address['nazevUlice']),
+            streetNumber:      ValueNormalizer::toInt($address['cisloDomovni']),
+            quarter:           ValueNormalizer::toString($address['nazevCastiObce']),
+            orientationNumber: ValueNormalizer::toNullableInt($address['cisloOrientacni'] ?? null)
         );
     }
 
@@ -118,12 +118,12 @@ final class CompanyResource
     private static function loadLocation(array $location): CompanyLocationDto
     {
         return new CompanyLocationDto(
-            stateCode: ValueNormalizer::toString($location['kodStatu'] ?? null),
-            country:   ValueNormalizer::toString($location['nazevStatu'] ?? null),
-            region:    ValueNormalizer::toString($location['nazevKraje'] ?? null),
-            district:  ValueNormalizer::toString($location['nazevOkresu'] ?? null),
-            village:   ValueNormalizer::toString($location['nazevObce'] ?? null),
-            borough:   ValueNormalizer::toString($location['nazevMestskeCastiObvodu'] ?? null),
+            stateCode: ValueNormalizer::toString($location['kodStatu']),
+            country:   ValueNormalizer::toString($location['nazevStatu']),
+            region:    ValueNormalizer::toString($location['nazevKraje']),
+            district:  ValueNormalizer::toString($location['nazevOkresu']),
+            village:   ValueNormalizer::toString($location['nazevObce']),
+            borough:   ValueNormalizer::toString($location['nazevMestskeCastiObvodu'])
         );
     }
 
@@ -163,7 +163,7 @@ final class CompanyResource
         return new CompanyDeliveryAddressDto(
             line1: ValueNormalizer::toNullableString($delivery['radekAdresy1'] ?? null),
             line2: ValueNormalizer::toNullableString($delivery['radekAdresy2'] ?? null),
-            line3: ValueNormalizer::toNullableString($delivery['radekAdresy3'] ?? null),
+            line3: ValueNormalizer::toNullableString($delivery['radekAdresy3'] ?? null)
         );
     }
 }

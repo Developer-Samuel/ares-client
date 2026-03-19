@@ -3,9 +3,10 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../lib/autoload-finder.php';
+require findAutoload();
 
-use DeveloperSamuel\AresClient\Client\AresClient;
+use DeveloperSamuel\AresClient\Facade\Company;
 
 $ico = $argv[1] ?? null;
 if ($ico === null) {
@@ -14,10 +15,8 @@ if ($ico === null) {
     exit(1);
 }
 
-$client = new AresClient();
-
 try {
-    $company = $client->getCompany($ico);
+    $company = Company::get($ico);
 
     print_r($company);
 } catch (\InvalidArgumentException $e) {

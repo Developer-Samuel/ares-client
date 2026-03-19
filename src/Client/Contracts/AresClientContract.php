@@ -9,9 +9,9 @@ use DeveloperSamuel\AresClient\Dto\CompanyDto;
 interface AresClientContract
 {
     /**
-     * @param string $ico
+     * @param int|string $ico
      * 
      * @return CompanyDto
     */
-    public function getCompany(string $ico): CompanyDto;
+    public function getCompany(int|string $ico): CompanyDto;
 }

@@ -21,6 +21,7 @@
   "require-dev": {
     "phpstan/phpstan": "^2.1"
   },
+  "bin": ["bin/ares"],
   "scripts": {
     "php-stan": [
       "Composer\\Config::disableProcessTimeout",
