@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace DeveloperSamuel\AresClient\Infrastructure\Client;
 
 use DeveloperSamuel\AresClient\{
-    Infrastructure\Client\Contracts\AresClientContract,
     Dto\CompanyDto,
+    Infrastructure\Client\Contracts\AresClientContract,
+    Infrastructure\Client\Contracts\HttpClientContract,
     Request\CompanyRequest,
     Resource\CompanyResource
 };
@@ -16,6 +17,13 @@ use DeveloperSamuel\AresClient\{
 */
 final readonly class AresClient implements AresClientContract
 {
+    /**
+     * @param HttpClientContract $httpClient
+    */
+    public function __construct(
+        private HttpClientContract $httpClient = new CurlHttpClient()
+    ) {}
+
     /**
      * @param int|string $ico
      * 
@@ -45,15 +53,10 @@ final readonly class AresClient implements AresClientContract
     {
         $url = $this->resolveUrl($ico);
 
-        $context = stream_context_create([
-            'http' => [
-                'timeout' => config('api.timeout'),
-                'method'  => 'GET',
-                'header'  => 'Accept: application/json',
-            ],
-        ]);
-
-        $response = $this->request($url, $context, $ico);
+        $response = $this->httpClient->get(
+            $url,
+            $this->resolveTimeout()
+        );
 
         return $this->decode($response);
     }
@@ -76,28 +79,13 @@ final readonly class AresClient implements AresClientContract
     }
 
     /**
-     * @param string $url
-     * @param resource $context
-     * @param string $ico
-     *
-     * @return string
-     *
-     * @throws \RuntimeException
-     */
-    private function request(string $url, mixed $context, string $ico): string
+     * @return int
+    */
+    private function resolveTimeout(): int
     {
-        $response = @file_get_contents($url, context: $context);
-        if ($response === false) {
-            $error = error_get_last();
+        $timeout = config('api.timeout');
 
-            if (str_contains($error['message'] ?? '', '404')) {
-                throw new \RuntimeException("Company with IČO '{$ico}' not found.");
-            }
-
-            throw new \RuntimeException("ARES API request failed for IČO '{$ico}'.");
-        }
-
-        return $response;
+        return is_int($timeout) ? $timeout : 10;
     }
 
     /**

@@ -20,6 +20,10 @@ final readonly class CompanyRequest
     */
     public static function make(int|string $ico): self
     {
+        if ($ico === '' || $ico === 0) {
+            throw new \InvalidArgumentException('IČO cannot be empty.');
+        }
+
         $normalizedIco = str_pad((string) $ico, 8, '0', STR_PAD_LEFT);
 
         self::validate($normalizedIco);
@@ -36,10 +40,6 @@ final readonly class CompanyRequest
     */
     private static function validate(string $ico): void
     {
-        if (empty($ico)) {
-            throw new \InvalidArgumentException('IČO cannot be empty.');
-        }
-
         if (!preg_match('/^\d{8}$/', $ico)) {
             throw new \InvalidArgumentException("Invalid IČO format: '{$ico}'. Must be exactly 8 digits.");
         }

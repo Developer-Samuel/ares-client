@@ -8,19 +8,19 @@ final readonly class CompanyLocationDto
 {
     /**
      * @param string $stateCode
+     * @param string $village
+     * @param string $borough
      * @param string $country
      * @param string $region
      * @param string $district
-     * @param string $village
-     * @param string $borough
     */
     public function __construct(
         public string $stateCode,
+        public string $village,
+        public string $borough,
         public string $country,
         public string $region,
-        public string $district,
-        public string $village,
-        public string $borough
+        public string $district
     ) {}
 }
  

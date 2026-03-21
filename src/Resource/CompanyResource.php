@@ -21,9 +21,9 @@ use DeveloperSamuel\AresClient\{
  *     sidlo: AresAddress,
  *     seznamRegistraci: AresRegistration,
  *     dic: string|null,
- *     adresaDorucovaci?: AresDelivery,
- *     datumVzniku?: string|null,
- *     datumAktualizace?: string|null
+ *     adresaDorucovaci: AresDelivery|null,
+ *     datumVzniku: string|null,
+ *     datumAktualizace: string|null
  * }
  * @phpstan-type AresAddress array{
  *     textovaAdresa: string,
@@ -31,13 +31,13 @@ use DeveloperSamuel\AresClient\{
  *     nazevUlice: string,
  *     cisloDomovni: int,
  *     nazevCastiObce: string,
- *     kodStatu: string,
- *     nazevStatu: string,
- *     nazevKraje: string,
- *     nazevOkresu: string,
- *     nazevObce: string,
- *     nazevMestskeCastiObvodu: string,
- *     cisloOrientacni?: int|null
+ *     cisloOrientacni: int|null,
+ *     kodStatu: string|null,
+ *     nazevObce: string|null,
+ *     nazevMestskeCastiObvodu: string|null,
+ *     nazevStatu: string|null,
+ *     nazevKraje: string|null,
+ *     nazevOkresu: string|null
  * }
  * @phpstan-type AresRegistration array{
  *     stavZdrojeRos: string,
@@ -77,9 +77,6 @@ final class CompanyResource
         /** @var AresRegistration  $registration */
         $registration = ValueNormalizer::toArray($data['seznamRegistraci']);
 
-        /** @var AresDelivery $deliveryAddress */
-        $deliveryAddress = ValueNormalizer::toArray($data['adresaDorucovaci'] ?? null);
-
         return new CompanyDto(
             ico:          ValueNormalizer::toString($data['ico']),
             tradeName:    ValueNormalizer::toString($data['obchodniJmeno']),
@@ -87,7 +84,7 @@ final class CompanyResource
             location:     self::loadLocation($address),
             registration: self::loadRegistration($registration),
             dic:          ValueNormalizer::toNullableString($data['dic'] ?? null),
-            delivery:     self::loadDeliveryAddress($deliveryAddress),
+            delivery:     self::resolveDeliveryAddress($data),
             createdAt:    ValueNormalizer::toDateTimeOrNull($data['datumVzniku'] ?? null),
             updatedAt:    ValueNormalizer::toDateTimeOrNull($data['datumAktualizace'] ?? null)
         );
@@ -118,12 +115,12 @@ final class CompanyResource
     private static function loadLocation(array $location): CompanyLocationDto
     {
         return new CompanyLocationDto(
-            stateCode: ValueNormalizer::toString($location['kodStatu']),
-            country:   ValueNormalizer::toString($location['nazevStatu']),
-            region:    ValueNormalizer::toString($location['nazevKraje']),
-            district:  ValueNormalizer::toString($location['nazevOkresu']),
-            village:   ValueNormalizer::toString($location['nazevObce']),
-            borough:   ValueNormalizer::toString($location['nazevMestskeCastiObvodu'])
+            stateCode: ValueNormalizer::toString($location['kodStatu'] ?? null),
+            village:   ValueNormalizer::toString($location['nazevObce'] ?? null),
+            borough:   ValueNormalizer::toString($location['nazevMestskeCastiObvodu'] ?? null),
+            country:   ValueNormalizer::toString($location['nazevStatu'] ?? null),
+            region:    ValueNormalizer::toString($location['nazevKraje'] ?? null),
+            district:  ValueNormalizer::toString($location['nazevOkresu'] ?? null)
         );
     }
 
@@ -151,6 +148,23 @@ final class CompanyResource
             statusRed:     RegistrationStatus::fromValue($registration['stavZdrojeRed']),
             statusMonitor: RegistrationStatus::fromValue($registration['stavZdrojeMonitor'])
         );
+    }
+
+    /**
+     * @param AresData $data
+     *
+     * @return CompanyDeliveryAddressDto|null
+    */
+    private static function resolveDeliveryAddress(array $data): ?CompanyDeliveryAddressDto
+    {
+        if (!isset($data['adresaDorucovaci'])) {
+            return null;
+        }
+
+        /** @var AresDelivery $delivery */
+        $delivery = ValueNormalizer::toArray($data['adresaDorucovaci']);
+
+        return self::loadDeliveryAddress($delivery);
     }
 
     /**

@@ -6,6 +6,8 @@ namespace DeveloperSamuel\AresClient\Infrastructure\Console;
 
 use Composer\InstalledVersions;
 
+use DeveloperSamuel\AresClient\Infrastructure\Console\Enum\ConsoleColor;
+
 final class VersionCommand
 {
     /**
@@ -16,10 +18,13 @@ final class VersionCommand
         if (class_exists(InstalledVersions::class)) {
             $version = InstalledVersions::getPrettyVersion('developer-samuel/ares-client');
             if ($version !== null) {
-                return 'ARES Client: ' . $version . PHP_EOL;
+                return ConsoleColor::GREEN->wrap('ARES Client')
+                    . ' version: '
+                    . ConsoleColor::YELLOW->wrap($version)
+                    . PHP_EOL;
             }
         }
 
-        return 'ARES Client' . PHP_EOL;
+        return ConsoleColor::GREEN->wrap('ARES Client') . ' version' . PHP_EOL;
     }
 }

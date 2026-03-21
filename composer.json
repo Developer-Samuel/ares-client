@@ -11,6 +11,11 @@
       "support/config.php"
     ]
   },
+  "autoload-dev": {
+    "psr-4": {
+      "DeveloperSamuel\\AresClient\\Tests\\": "tests/"
+    }
+  },
   "authors": [
     {
       "name": "Samuel Šteiner",
@@ -22,13 +27,18 @@
     "php": "^8.2"
   },
   "require-dev": {
-    "phpstan/phpstan": "^2.1"
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "11"
   },
   "bin": ["bin/ares"],
   "scripts": {
     "php-stan": [
       "Composer\\Config::disableProcessTimeout",
       "phpstan analyse --memory-limit=1G"
+    ],
+    "phpunit": [
+      "Composer\\Config::disableProcessTimeout",
+      "phpunit --testdox"
     ]
   }
 }
