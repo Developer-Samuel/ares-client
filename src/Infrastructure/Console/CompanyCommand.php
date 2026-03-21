@@ -50,15 +50,12 @@ final class CompanyCommand
             }
 
             self::printDates($company);
-        } catch (\InvalidArgumentException $e) {
-            fwrite(STDERR, ConsoleColor::RED->wrap('Invalid input: ') . $e->getMessage() . PHP_EOL);
-            exit(1);
+        } catch (\LogicException $e) {
+            self::error('Logic error', $e);
         } catch (\UnexpectedValueException $e) {
-            fwrite(STDERR, ConsoleColor::RED->wrap('Unexpected value: ') . $e->getMessage() . PHP_EOL);
-            exit(1);
+            self::error('Unexpected value', $e);
         } catch (\RuntimeException $e) {
-            fwrite(STDERR, ConsoleColor::RED->wrap('Error: ') . $e->getMessage() . PHP_EOL);
-            exit(1);
+            self::error('Error', $e);
         }
     }
 
@@ -246,5 +243,17 @@ final class CompanyCommand
         $padded = $text . str_repeat(' ', max(0, $length - mb_strlen($text)));
 
         echo "  " . $padded . ConsoleColor::GREEN->wrap($value) . PHP_EOL;
+    }
+
+    /**
+     * @param string $label
+     * @param \Throwable $e
+     *
+     * @return never
+    */
+    private static function error(string $label, \Throwable $e): never
+    {
+        fwrite(STDERR, ConsoleColor::RED->wrap($label . ': ') . $e->getMessage() . PHP_EOL);
+        exit(1);
     }
 }
