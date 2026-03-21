@@ -16,22 +16,24 @@ final class Runner
      * @param string|null $arg
      * @param string|null $filter
      * 
-     * @return void
+     * @return int
     */
-    public static function handle(?string $arg, ?string $filter): void
+    public static function handle(?string $arg, ?string $filter): int
     {
         $lowerArg = strtolower($arg ?? '');
 
         if ($arg === null || $lowerArg === '--help' || $lowerArg === '-h') {
-            fwrite($arg === null ? STDERR : STDOUT, HelpCommand::output());
-            exit($arg === null ? 1 : 0);
+            echo HelpCommand::output();
+            return $arg === null ? 1 : 0;
         }
 
         if ($lowerArg === '--version' || $lowerArg === '-v') {
-            fwrite(STDOUT, VersionCommand::output());
-            exit(0);
+            echo VersionCommand::output();
+            return 0;
         }
 
         CompanyCommand::execute($arg, $filter);
+
+        return 0;
     }
 }

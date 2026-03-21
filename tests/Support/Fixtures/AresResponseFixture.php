@@ -4,8 +4,22 @@ declare(strict_types=1);
 
 namespace DeveloperSamuel\AresClient\Tests\Support\Fixtures;
 
+/**
+ * @phpstan-import-type AresData from \DeveloperSamuel\AresClient\Resource\CompanyResource
+*/
 final class AresResponseFixture
 {
+    /**
+     * @return AresData
+    */
+    public static function validArray(): array
+    {
+        /** @var AresData $data */
+        $data = json_decode(self::valid(), true);
+
+        return $data;
+    }
+    
     /**
      * @return string
     */
