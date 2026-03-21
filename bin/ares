@@ -8,4 +8,4 @@ require findAutoload();
 
 use DeveloperSamuel\AresClient\Runner;
 
-Runner::handle($argv[1] ?? null);
+Runner::handle($argv[1] ?? null, $argv[2] ?? null);

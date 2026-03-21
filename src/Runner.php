@@ -14,10 +14,11 @@ final class Runner
 {
     /**
      * @param string|null $arg
+     * @param string|null $filter
      * 
      * @return void
     */
-    public static function handle(?string $arg): void
+    public static function handle(?string $arg, ?string $filter): void
     {
         $lowerArg = strtolower($arg ?? '');
 
@@ -31,6 +32,6 @@ final class Runner
             exit(0);
         }
 
-        CompanyCommand::execute($arg);
+        CompanyCommand::execute($arg, $filter);
     }
 }
