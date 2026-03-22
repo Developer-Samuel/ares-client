@@ -1,0 +1,39 @@
+name: "✅ ARES Client Quality"
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: "Code Style & Rector (PHP ${{ matrix.php-version }})"
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        php-version: [8.2, 8.3, 8.4, 8.5]
+
+    steps:
+      - name: "Checkout code"
+        uses: actions/checkout@v4
+
+      - name: "Setup PHP"
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+          tools: composer:v2
+
+      - name: "Install dependencies"
+        run: composer install --dev --no-progress --prefer-dist
+
+      - name: "Run Rector (dry-run)"
+        run: vendor/bin/rector process --dry-run
+
+      - name: "Run PHP CS Fixer (dry-run)"
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff --config=.php-cs-fixer.dist.php
