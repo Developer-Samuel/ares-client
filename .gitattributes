@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+*.php text diff=php
+
+*.md text diff=markdown
+*.json text diff=json
+
+*.cmd text eol=crlf

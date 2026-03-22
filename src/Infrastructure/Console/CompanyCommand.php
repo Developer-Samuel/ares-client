@@ -238,7 +238,7 @@ final class CompanyCommand
     */
     private static function line(string $label, string $value): void
     {
-        $text   = $label . ':';
+        $text = $label . ':';
         $length = 20;
         $padded = $text . str_repeat(' ', max(0, $length - mb_strlen($text)));
 

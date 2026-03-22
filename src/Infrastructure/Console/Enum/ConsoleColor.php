@@ -6,10 +6,10 @@ namespace DeveloperSamuel\AresClient\Infrastructure\Console\Enum;
 
 enum ConsoleColor: string
 {
-    case GREEN  = "\033[32m";
+    case GREEN = "\033[32m";
     case YELLOW = "\033[33m";
-    case RED    = "\033[31m";
-    case RESET  = "\033[0m";
+    case RED = "\033[31m";
+    case RESET = "\033[0m";
 
     /**
      * @param string $text

@@ -8,7 +8,7 @@ interface HttpClientContract
 {
     /**
      * @param string $url
-     * @param int    $timeout
+     * @param int $timeout
      *
      * @return string
      *

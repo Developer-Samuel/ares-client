@@ -18,13 +18,14 @@ final class CurlHttpClient implements HttpClientContract
     */
     public function get(string $url, int $timeout): string
     {
-        $context   = $this->createContext($timeout);
+        $context = $this->createContext($timeout);
         $lastError = '';
 
         set_error_handler(static function (int $code, string $message) use (&$lastError): bool {
             if ($lastError === '') {
                 $lastError = $message;
             }
+            
             return true;
         }, E_ALL);
 
@@ -65,13 +66,13 @@ final class CurlHttpClient implements HttpClientContract
     */
     private function handleError(string $url, string $errorMessage = ''): never
     {
-        $last    = error_get_last();
+        $last = error_get_last();
         $message = $errorMessage !== '' ? $errorMessage : ($last['message'] ?? '');
 
         if (preg_match('/\b404\b/', $message) === 1) {
-            throw new \RuntimeException("HTTP 404: {$url}");
+            throw new \RuntimeException('HTTP 404: ' . $url);
         }
 
-        throw new \RuntimeException("HTTP request failed: {$url}");
+        throw new \RuntimeException('HTTP request failed: ' . $url);
     }
 }

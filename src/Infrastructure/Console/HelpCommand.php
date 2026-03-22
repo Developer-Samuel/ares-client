@@ -13,9 +13,9 @@ final class HelpCommand
     */
     public static function output(): string
     {
-        $green  = ConsoleColor::GREEN->value;
+        $green = ConsoleColor::GREEN->value;
         $yellow = ConsoleColor::YELLOW->value;
-        $reset  = ConsoleColor::RESET->value;
+        $reset = ConsoleColor::RESET->value;
 
         return <<<HELP
         {$yellow}Usage:{$reset}

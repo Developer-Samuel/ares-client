@@ -41,7 +41,7 @@ final readonly class CompanyRequest
     private static function validate(string $ico): void
     {
         if (!preg_match('/^\d{8}$/', $ico)) {
-            throw new \InvalidArgumentException("Invalid IČO format: '{$ico}'. Must be exactly 8 digits.");
+            throw new \InvalidArgumentException(sprintf("Invalid IČO format: '%s'. Must be exactly 8 digits.", $ico));
         }
     }
 }

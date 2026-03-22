@@ -36,7 +36,7 @@ final readonly class AresClient implements AresClientContract
     public function getCompany(int|string $ico): CompanyDto
     {
         $request = CompanyRequest::make($ico);
-        $data    = $this->fetch($request->ico);
+        $data = $this->fetch($request->ico);
 
         return CompanyResource::toDto($data);
     }

@@ -28,7 +28,9 @@
   },
   "require-dev": {
     "phpstan/phpstan": "^2.1",
-    "phpunit/phpunit": "11"
+    "phpunit/phpunit": "11",
+    "rector/rector": "^2.3",
+    "friendsofphp/php-cs-fixer": "^3.94"
   },
   "bin": ["bin/ares"],
   "scripts": {
@@ -36,9 +38,27 @@
       "Composer\\Config::disableProcessTimeout",
       "phpstan analyse --memory-limit=1G"
     ],
+    "rector:fix": [
+      "Composer\\Config::disableProcessTimeout",
+      "rector process"
+    ],
+    "php-cs-fixer:fix": [
+      "Composer\\Config::disableProcessTimeout",
+      "php tools/php-cs-fixer/scripts/launcher.php"
+    ],
     "phpunit": [
       "Composer\\Config::disableProcessTimeout",
       "phpunit --testdox"
+    ],
+    "fix": [
+      "Composer\\Config::disableProcessTimeout",
+      "@rector:fix",
+      "@php-cs-fixer:fix"
+    ],
+    "check": [
+      "Composer\\Config::disableProcessTimeout",
+      "@php-stan",
+      "@phpunit"
     ]
   }
 }

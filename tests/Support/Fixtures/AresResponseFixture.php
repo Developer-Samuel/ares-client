@@ -26,13 +26,13 @@ final class AresResponseFixture
     public static function valid(): string
     {
         return json_encode([
-            'ico'            => '60193336',
-            'obchodniJmeno'  => 'ČEZ, a. s.',
-            'dic'            => 'CZ60193336',
+            'ico'              => '60193336',
+            'obchodniJmeno'    => 'ČEZ, a. s.',
+            'dic'              => 'CZ60193336',
             'sidlo'            => self::validAddress(),
             'seznamRegistraci' => self::validationRegistration(),
             'adresaDorucovaci' => self::validDeliveryAddress(),
-            'datumVzniku'     => '1992-05-01',
+            'datumVzniku'      => '1992-05-01',
             'datumAktualizace' => '2024-01-01',
         ]) ?: '';
     }
