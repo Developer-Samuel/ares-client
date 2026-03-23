@@ -14,7 +14,6 @@ use DeveloperSamuel\AresClient\{
     Infrastructure\Console\Enum\ConsoleColor
 };
 
-
 final class CompanyCommand
 {
     private const FILTERS = [
