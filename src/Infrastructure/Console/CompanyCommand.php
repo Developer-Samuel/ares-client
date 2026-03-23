@@ -14,6 +14,7 @@ use DeveloperSamuel\AresClient\{
     Infrastructure\Console\Enum\ConsoleColor
 };
 
+
 final class CompanyCommand
 {
     private const FILTERS = [
@@ -247,13 +248,13 @@ final class CompanyCommand
 
     /**
      * @param string $label
-     * @param \Throwable $e
+     * @param \Throwable $throwable
      *
      * @return never
     */
-    private static function error(string $label, \Throwable $e): never
+    private static function error(string $label, \Throwable $throwable): never
     {
-        fwrite(STDERR, ConsoleColor::RED->wrap($label . ': ') . $e->getMessage() . PHP_EOL);
+        fwrite(STDERR, ConsoleColor::RED->wrap($label . ': ') . $throwable->getMessage() . PHP_EOL);
         exit(1);
     }
 }
